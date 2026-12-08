@@ -38,7 +38,8 @@ PRD section to open for each task:
 | TypeScript | Strict mode on | Language |
 | Tailwind CSS, shadcn/ui | Versions pinned in `package.json` | Styling and components |
 | `@google/genai` | Latest stable at setup (confirm) | Gemini SDK |
-| Supabase CLI and Docker Desktop | Latest stable (confirm) | Local database and migrations |
+| Supabase CLI and Docker Desktop | Latest stable (confirm) | Local database, sign-in, and storage |
+| Prisma, `@prisma/client` | Latest stable at setup (confirm) | Database access and table changes (owner decision, 8 Dec 2026) |
 | Vitest, Playwright | Latest stable at setup | Unit and end-to-end tests |
 | Testing Library for React, jsdom | Latest stable at setup (confirm) | Component tests for loading and error states |
 | zod | Latest stable at setup (confirm) | Checks Gemini replies against each output schema |
@@ -70,7 +71,9 @@ Install on a fresh machine, in order:
 | Unit tests | `pnpm test` | `vitest run` |
 | End-to-end tests | `pnpm test:e2e` | `playwright test` |
 | AI test idea set | `pnpm test:ai` | `vitest run tests/ai` |
-| Apply local migrations | `pnpm db:migrate` | `supabase migration up` |
+| Apply local migrations | `pnpm db:migrate` | `prisma migrate dev` |
+| Refresh the Prisma client | `pnpm db:generate` | `prisma generate` |
+| Check the database connection | `pnpm db:check` | a script that runs 1 read-only query (confirm) |
 
 ### Folder structure (proposed; confirm against the existing project folder)
 ```
@@ -81,10 +84,12 @@ bizdecode/
 │   ├── app/           Routes and pages (App Router), one route per PRD 3.4 screen
 │   ├── components/    App components; components/ui holds shadcn/ui
 │   ├── ai/            Model IDs (models.ts), prices (pricing.ts), prompts, report templates
-│   ├── lib/           Clients for Supabase, Gemini, Tavily, Resend, PostHog, Sentry
+│   ├── lib/           Clients for Prisma, Supabase (sign-in, storage), Gemini, Tavily, Resend, PostHog, Sentry
 │   └── server/        Server-only actions and services
-├── supabase/
-│   └── migrations/    Database migrations (owner approval required)
+├── prisma/
+│   ├── schema.prisma  Every database table, in 1 file
+│   └── migrations/    Table changes (owner approval required)
+├── supabase/          Local Supabase settings
 ├── tests/
 │   ├── unit/          Vitest tests, including components/ and rls/
 │   ├── e2e/           Playwright tests
@@ -110,12 +115,13 @@ bizdecode/
 ### Security and secrets
 - Keep secret values only in `.env.local`. Check: `git ls-files | grep -i "\.env"` returns only `.env.example`.
 - Commit `.env.example` with every variable name and empty values. Check: every `process.env.` name in `src` appears in `.env.example`.
-Proposed variable names (confirm): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, `TAVILY_API_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`.
+Proposed variable names (confirm): `NEXT_PUBLIC_APP_URL`, `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, `TAVILY_API_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`.
 - Read secret keys (any name without `NEXT_PUBLIC_`) only in files that import `server-only`. Check: `grep -rln "use client" src | xargs grep -n "process.env.[A-Z]" | grep -v NEXT_PUBLIC_` returns 0 lines.
 - Send Gemini only the inputs PRD 3.3 rule 14 allows. Check: a unit test on each prompt builder fails if a name, email, or payment field is present.
 - Log no names, emails, or idea text. Check: `grep -rn "console.log" src` returns 0 lines; logging goes through `src/lib/logger.ts`, whose unit test shows those fields removed.
 - Guard every `/admin` route on the server for named owner accounts signed in with two-factor authentication. Check: a Playwright test shows a signed-in non-owner is sent away from `/admin`.
-- Turn on row level security for every Supabase table. Check: every migration that creates a table also enables row level security on it.
+- Use Prisma only in server code, and filter every query by the signed-in user's ID taken from the Supabase session, never from the request. Check: `grep -rln "use client" src | xargs grep -ln "@prisma/client"` returns 0 lines, and the `tests/unit/rls` tests show user B gets 0 of user A's rows.
+- Turn on row level security for every table, in the same migration that creates it, as a second lock. Check: every migration that creates a table also enables row level security on it.
 
 ## Layer 4: Boundaries
 - Always run tests before saying "done": run `pnpm lint`, `pnpm typecheck`, and `pnpm test`; add `pnpm test:e2e` when a screen or flow changes and `pnpm test:ai` when `src/ai` changes. Check: the final message pastes the pass summary of each required command.
@@ -134,5 +140,5 @@ Skills live in `.agents/skills/<name>/SKILL.md`. Load the matching skill before 
 | `report-prompts` | Automatic | A file in `src/ai/prompts/` or `src/ai/templates/` changes |
 | `gemini-client` | Automatic | Code calls Gemini or Tavily, or touches AI spend, limits, retries, or partial reports |
 | `ai-eval-gate` | Manual: `/ai-eval-gate` | Owner only, before releasing a prompt or model change |
-| `supabase-migration` | Manual: `/supabase-migration` | Owner only, for any change under `supabase/migrations/` |
+| `db-migration` | Manual: `/db-migration` | Owner only, for any change to `prisma/schema.prisma` or `prisma/migrations/` |
 - Never start a manual skill yourself; when one is needed, stop and name it. Check: the chat shows the owner typed the command before its files change.

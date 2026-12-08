@@ -29,7 +29,7 @@ Turn 1 feature row into tested, working code. The "done when" text becomes the t
    - A new or changed page: follow `build-screen`.
    - A prompt or report section: follow `report-prompts`.
    - A Gemini or Tavily call: follow `gemini-client`.
-   - A new table or column: needs the manual skill `supabase-migration` (see AGENTS.md Skill triggers).
+   - A new table or column: needs the manual skill `db-migration` (see AGENTS.md Skill triggers).
 7. Add tracking events: open `doc/context/analytics-events.md` and add only the events listed for this ID.
    If the file does not exist, add no events; list the events you would add in your final message instead.
 8. Run the checks named in AGENTS.md Layer 4 for this kind of change.

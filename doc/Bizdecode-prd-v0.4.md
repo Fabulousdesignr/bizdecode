@@ -1,4 +1,4 @@
-# Bizdecode PRD v1.6
+# Bizdecode PRD v1.7
 
 *Decode the business behind the idea.*
 
@@ -17,8 +17,8 @@ Items marked \[ASSUMPTION\] are decisions made on the owner's behalf. Each one i
 | Product name | Bizdecode |
 | Tagline | Decode the business behind the idea. |
 | Short description | Bizdecode is an AI-powered business idea discovery and validation platform. It interprets a user's idea, maps target customers and market opportunity, flags risks, and produces a step-by-step roadmap from idea to first paying customer. |
-| Version | PRD v1.6 (Idea entry clarification) for product release v1.0, the MVP (minimum viable product, the first public release) |
-| Date | 5 December 2026 (v1.6 Idea entry clarification) |
+| Version | PRD v1.7 (Prisma for database access) for product release v1.0, the MVP (minimum viable product, the first public release) |
+| Date | 8 December 2026 (v1.7 Prisma for database access) |
 | Owners | Godwin Okechukwu, Product Manager and Product Designer |
 | Platform | Web app, mobile responsive |
 | First market | Nigeria, then other African countries |
@@ -355,6 +355,7 @@ Bizdecode v1.0 must load in under 3 seconds on a 4G Android phone, return a full
 | Security | Sessions | Sessions expire after 30 days without activity; signing out ends the session on that device immediately |
 | Security | Payments | No payment processing in v1.0; when payments are added, 0 card or bank details are stored by Bizdecode and all payment entry happens on Paystack's hosted checkout |
 | Security | Admin access | Admin view requires two-factor authentication and is limited to named owner accounts |
+| Security | Data separation | Each signed-in user can read and change only their own ideas, reports, and settings; a test proves one user cannot see another user's data |
 | Privacy | Data collected | Only: name, email, the founder profile answers (ON-02), idea text, follow-up answers, reports, task ticks, section ratings, and plan status; plus system records linked to the account: AI usage records (model, cost, time), safety screen results, Pro intent answers (AC-07), and monthly report counts |
 | Privacy | Consent | Users accept the Terms and Privacy Policy with an unticked checkbox before account creation |
 | Privacy | AI training | User ideas are not used to train Bizdecode or third-party AI models; only AI providers whose API terms exclude training on customer data are used; the Gemini API is used only on a paid tier whose terms exclude training on prompts (Needs checking) |
@@ -394,7 +395,8 @@ Bizdecode v1.0 must load in under 3 seconds on a 4G Android phone, return a full
 | Platform | Mobile-responsive web app | Reaches Android and iOS users without app store review, and share links open in any browser | Progressive Web App install prompt added in a later version |
 | Web framework | Next.js (React) | Server-rendered pages load on slow networks; the landing page and sample report are indexable by search engines, while shared reports are not (EX-02); matches the owner's React experience | Remix |
 | Interface components | Tailwind CSS with shadcn/ui | Ready-made accessible components cut design-to-build time | Chakra UI |
-| Backend, sign-in, storage | Supabase | Google sign-in, email sign-in, file storage, and server functions in 1 service; matches the owner's existing Supabase experience | Firebase |
+| Backend, sign-in, storage | Supabase | Hosts the Postgres database, plus Google sign-in, email sign-in, file storage, and server functions in 1 service; matches the owner's existing Supabase experience | Firebase |
+| Database access and table changes | Prisma (owner decision, 8 Dec 2026) | 1 readable file lists every table, the code editor checks table and column names, and every table change is recorded in order | Supabase client queries with Supabase CLI migrations |
 | Hosting | Vercel | Native Next.js hosting with edge delivery close to West African users | Netlify |
 | Main AI model | Google Gemini, Flash family (owner decision, 1 Dec 2026: Gemini is the only AI provider) | Handles long structured reports within the US$0.05 cost target | Gemini Pro family if report quality falls short |
 | Light AI model | Google Gemini, Flash-Lite family | Lower cost per request for follow-up questions, idea summary, and safety screening | Gemini Flash family |
@@ -481,7 +483,7 @@ Owner decision, 4 December 2026: there is no separate engineering lead. The owne
 | Free plan of 3 reports per month after early access ends | Enough to experience value while protecting cost | Track the number of reports each user runs during early access | Limit changed to 2 or 5 |
 | ₦1,500 = US$1 exchange rate basis | Rate range in late 2026 | Monthly review | Cost caps and Pro price recalculated |
 | AI cost caps (US$0.05 average and US$0.10 hard stop per report; US$10 total per month in early access; US$0.40 free and US$2.00 Pro per user per month) | Owner set the US$10 total and US$0.05 average on 4 Dec 2026; the other caps were recommended | Measure real cost per report in beta | Caps, limits, or model choices changed |
-| Technology stack in Layer 4.2 | Owner chose Gemini as the only AI provider on 1 Dec 2026 and confirmed Next.js and Supabase as final on 4 Dec 2026; the other tools were proposed | Owner review when each service is added | Layer 4.2 updated |
+| Technology stack in Layer 4.2 | Owner chose Gemini as the only AI provider on 1 Dec 2026 and confirmed Next.js and Supabase as final on 4 Dec 2026, and chose Prisma for database access on 8 Dec 2026; the other tools were proposed | Owner review when each service is added | Layer 4.2 updated |
 | 100 "Yes" answers by day 90 needs about 4,000 sign-ups (50% activation, then 5% of activated users answer Yes) | 5% rate is a planning figure | Track sign-up to "Yes" rate in beta and months 1 to 3 | Pro intent target reset, or acquisition spend raised (Open question 13) |
 | Timeline in Layer 5.1 | Owner set no launch date | Owner review by 4 Dec 2026 | Dates shifted |
 
@@ -541,6 +543,16 @@ Decided on 4 December 2026:
 - Open question 16: total AI spend for all users is US$10 per month during early access; when it is reached, new reports stop for everyone until the 1st.
 
 ## Change history
+
+### v1.6 to v1.7
+
+Owner decision on 8 December 2026: use Prisma to read, write, and change database tables. Supabase still hosts the database and handles sign-in and file storage.
+
+| Change | Section |
+| --- | --- |
+| Prisma added as the tool for database access and table changes; Supabase row now says it hosts the database | 4.2 |
+| Data separation rule added: each user sees only their own data, proven by a test | 4.1 |
+| Technology stack assumption records the Prisma decision | 5.2 |
 
 ### v1.5 to v1.6
 

@@ -30,7 +30,7 @@ No other file imports `@google/genai` or calls Tavily.
    - Treat every text field as plain text when shown; never render it as HTML.
    A reply that fails the schema counts as a failure for step 5.
 7. Read token counts from the response's usage data. Compute cost with the per-token prices in `src/ai/pricing.ts` (prices marked "(confirm)" until PRD Open question 6 is closed).
-8. Save the cost against `userId` and `reportId` before returning. If no usage table exists, the manual skill `supabase-migration` is needed (see AGENTS.md Skill triggers).
+8. Save the cost against `userId` and `reportId` before returning. If no usage table exists, the manual skill `db-migration` is needed (see AGENTS.md Skill triggers).
 9. If both models fail, return `{ error: "AI_UNAVAILABLE" }` and give back the report count in the same server action.
 
 ## Steps for `search`
@@ -46,7 +46,7 @@ No other file imports `@google/genai` or calls Tavily.
 
 ## When things go wrong
 Real users have bad networks and tap buttons twice. Plan for these 3 problems in every change.
-If the database is missing what a fix needs, ask the owner to run the manual skill `supabase-migration`.
+If the database is missing what a fix needs, ask the owner to run the manual skill `db-migration`.
 
 1. Two requests at the same time
    Example: a user has 1 report left and taps "Generate" twice, or uses 2 tabs. Both see "1 left".
