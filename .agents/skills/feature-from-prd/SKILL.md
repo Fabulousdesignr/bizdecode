@@ -56,6 +56,6 @@ Hand-offs: <skills used or "none">
 
 ## Example
 Task: "Build IN-01."
-- Clauses found: DW-1 accepts 20 to 1,500 characters; DW-2 under 20 shows an inline message; DW-3 over 1,500 shows an inline message; DW-4 Submit stays disabled for both.
-- Tests: `tests/e2e/IN-01.spec.ts` with 4 tests, plus `EC: empty idea or a 1-word idea` from PRD 5.3, plus `BAD: double tap on Submit`, `BAD: offline while submitting`, `BAD: server error on submit`.
+- Clauses found: DW-1 problem/product switch sits inside the text box, 1 option on; DW-2 problem guidance text; DW-3 product guidance text; DW-4 switching swaps the guidance with no page load; DW-5 range and live count shown; DW-6 accepts 20 to 1,500 characters; DW-7 under 20 or over 1,500 shows an inline message; DW-8 Submit stays off for both.
+- Tests: `tests/e2e/IN-01.spec.ts` with 8 tests, plus `EC: empty idea or a 1-word idea` from PRD 5.3, plus `BAD: double tap on Submit`, `BAD: offline while submitting`, `BAD: server error on submit`.
 - Hand-off: none (no AI call in this feature).

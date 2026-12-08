@@ -1,4 +1,4 @@
-# Bizdecode PRD v1.5
+# Bizdecode PRD v1.6
 
 *Decode the business behind the idea.*
 
@@ -17,8 +17,8 @@ Items marked \[ASSUMPTION\] are decisions made on the owner's behalf. Each one i
 | Product name | Bizdecode |
 | Tagline | Decode the business behind the idea. |
 | Short description | Bizdecode is an AI-powered business idea discovery and validation platform. It interprets a user's idea, maps target customers and market opportunity, flags risks, and produces a step-by-step roadmap from idea to first paying customer. |
-| Version | PRD v1.5 (owner decisions of 4 December 2026) for product release v1.0, the MVP (minimum viable product, the first public release) |
-| Date | 4 December 2026 (v1.5 owner decisions) |
+| Version | PRD v1.6 (Idea entry clarification) for product release v1.0, the MVP (minimum viable product, the first public release) |
+| Date | 5 December 2026 (v1.6 Idea entry clarification) |
 | Owners | Godwin Okechukwu, Product Manager and Product Designer |
 | Platform | Web app, mobile responsive |
 | First market | Nigeria, then other African countries |
@@ -107,7 +107,7 @@ All three groups share these traits \[ASSUMPTION\]: they will pay under ₦5,000
 | 1 | Sees a friend's shared Bizdecode report on WhatsApp and taps the link | Public report page with the Bizdecode logo and a "Decode your own idea" button | Curious | Leaves if the page takes over 5 seconds to load on mobile data |
 | 2 | Taps "Decode your own idea" and signs up with Google | Sign-up screen with a Google button, an email option, and 1 age and terms checkbox | Slight hesitation | Leaves if sign-up needs more than 3 taps |
 | 3 | Answers 4 profile questions (location, stage, budget, hours per week) | One question per screen with tap-to-select answers | Comfortable | Leaves if the profile takes over 60 seconds |
-| 4 | Types her idea in 2 sentences and answers the AI's follow-up questions | Idea input screen with 3 example ideas and a character counter, then 1 to 5 follow-up questions | Engaged | Leaves if more than 5 questions appear |
+| 4 | Picks "Describe a product" with the switch in the text box, types her idea in 2 sentences, and answers the AI's follow-up questions | Idea input screen with a "Describe a problem" / "Describe a product" switch inside the text box, guidance that matches her choice, 3 example ideas, and a character counter showing the 20 to 1,500 range, then 1 to 5 follow-up questions | Engaged | Leaves if more than 5 questions appear |
 | 5 | Reads her report: summary, customers, market, competitors, risks, viability score | Report screen with collapsible sections and a 0 to 100 viability score | Relieved, with new questions | Leaves if the report reads as generic or uses non-Nigerian prices |
 | 6 | Opens the roadmap and ticks "Interview 10 students" after doing it | 90-day roadmap with weekly tasks and a progress bar | Motivated | Stops if tasks have no step-by-step instructions |
 
@@ -128,7 +128,7 @@ All three groups share these traits \[ASSUMPTION\]: they will pay under ₦5,000
 | --- | --- | --- | --- | --- |
 | 1 | Her daughter sets up Bizdecode on her phone | Sign-up screen with Google and email options and 1 age and terms checkbox | Unsure | Leaves if the screen uses startup jargon |
 | 2 | Selects "I already run a business" and describes her shop | Short form: business type, years running, monthly customers (ranges), and how familiar she is with business terms | Comfortable | Leaves if asked for exact revenue figures |
-| 3 | Types her new idea: children's clothing sold on Instagram and WhatsApp | Idea input screen | Hopeful | Leaves if the AI asks over 5 follow-up questions |
+| 3 | Picks "Describe a product" and types her new idea: children's clothing sold on Instagram and WhatsApp | Idea input screen with the problem or product switch inside the text box | Hopeful | Leaves if the AI asks over 5 follow-up questions |
 | 4 | Reads her report, with a section on how the idea affects her current shop | Report with an "Impact on your current business" section | Reassured | Leaves if the language is above a secondary-school reading level |
 | 5 | Reads the risks: stock cost, delivery partners, payment fraud | Risk list with a mitigation under each risk | Cautious but informed | Leaves if risks are listed with no mitigation |
 | 6 | Follows week 1 of the roadmap: post 5 sample designs on her WhatsApp status and count replies | Roadmap task with a step-by-step instruction | Ready to act | Stops if tasks need tools she does not have |
@@ -142,7 +142,7 @@ Version 1.0 ships 40 features: 25 Must have, 12 Should have, and 3 Later, all in
 **In scope for v1.0**
 
 1. Account sign-up and a founder profile (location, stage, budget, hours per week).
-2. Idea entry in English, with AI follow-up questions when the idea lacks detail.
+2. Idea entry in English, where the user describes either a problem or a product, with AI follow-up questions when the idea lacks detail.
 3. A full validation report: idea summary, this week's first 3 steps, viability score, target customers, market opportunity, competitors, start-up cost range, risks.
 4. A 90-day roadmap with trackable tasks.
 5. A dashboard of saved ideas, with edit, regenerate, and delete.
@@ -180,7 +180,7 @@ Version 1.0 ships 40 features: 25 Must have, 12 Should have, and 3 Later, all in
 
 | ID | Feature | Plain description | Priority | Done when |
 | --- | --- | --- | --- | --- |
-| IN-01 | Idea entry | Users describe their idea in their own words in a text box, with 3 example ideas to guide them. | Must have | A user types an idea of 20 to 1,500 characters and submits it. Inputs under 20 characters or over 1,500 characters show an inline message and the Submit button stays disabled. |
+| IN-01 | Idea entry | Users describe their idea in their own words in a text box, with 3 example ideas to guide them. A switch inside the text box lets them choose 1 of 2 options: "Describe a problem" (for users who have found a problem they want to solve) or "Describe a product" (for users who already have a product or solution in mind). They describe one or the other, not both. The guidance inside the box changes to match the option chosen. | Must have | The switch sits inside the text box area, on the same screen, and exactly 1 option is selected at a time. With "Describe a problem" selected, the guidance and placeholder ask the user to describe the problem, who experiences it, and why they believe it needs a solution. With "Describe a product" selected, they ask the user to describe the product, what it does, who it is for, and the problem it aims to solve. Changing the option changes the guidance and placeholder on the same screen with no page load. The text box shows the accepted range of 20 to 1,500 characters and a live character count. A user types an idea of 20 to 1,500 characters and submits it. Inputs under 20 characters or over 1,500 characters show an inline message and the Submit button stays disabled. |
 | IN-02 | AI follow-up questions | When an idea is missing the customer, the offer, or the location, the AI asks 1 to 5 short questions before writing the report. | Must have | For an idea under 25 words or missing a customer, offer, or location, the user sees 1 to 5 questions, each with 3 to 4 tap-to-select answers plus a free text option, and the idea summary (IP-01) shows each answer in its matching line. |
 | IN-03 | Draft autosave | Unfinished idea text is saved so users do not lose it if they close the tab or lose connection. | Should have | A user types an idea, closes the browser without submitting, returns within 7 days on the same account, and sees the draft restored in the idea box. |
 | IN-04 | Voice input | Users record their idea by voice instead of typing. | Later | A user records up to 2 minutes of English speech and the transcript appears in the idea box for editing before submission. |
@@ -308,7 +308,7 @@ Version 1.0 ships 40 features: 25 Must have, 12 Should have, and 3 Later, all in
 | S03 | Sign up / Sign in | Create an account or sign in | Continue with Google | ON-01 |
 | S04 | Founder profile (4 steps) | Collect location, stage, budget, and hours | Tap an answer and continue | ON-02 |
 | S05 | Ideas dashboard | List saved ideas and show plan usage | Open an idea or tap "New idea" | SH-01, AC-01 |
-| S06 | New idea | Enter the idea text | Submit idea | IN-01, IN-03, IN-04 |
+| S06 | New idea | Choose "Describe a problem" or "Describe a product" with the switch inside the text box, then enter the description | Submit idea | IN-01, IN-03, IN-04 |
 | S07 | Follow-up questions | Fill in missing details | Answer and continue | IN-02 |
 | S08 | Idea summary | Confirm or edit the AI's reading of the idea | Confirm and generate | IP-01 |
 | S09 | Generating report | Show progress while the report is built | Wait, or leave and see a "Report ready" label on the dashboard card | AD-02 |
@@ -329,7 +329,7 @@ Version 1.0 ships 40 features: 25 Must have, 12 Should have, and 3 Later, all in
 
 **Key flows**
 
-1. **First-time user to first report:** S01 → S03 → S04 → S06 → S07 (only if needed) → S08 → S09 → S10 → S11.
+1. **First-time user to first report:** S01 → S03 → S04 → S06 (choose problem or product, then describe it) → S07 (only if needed) → S08 → S09 → S10 → S11.
 2. **Visitor from a shared link:** S16 → S03 → S04 → S06 → S08 → S09 → S10.
 3. **Returning user edits a saved idea:** S03 → S05 → S10 → S06 (edit) → S08 → S09 → S10 (new version).
 4. **Pro interest:** any Pro badge on S05, S10, or S12 → S13 (Pro panel) → back to the screen the user came from.
@@ -431,7 +431,7 @@ No context files exist yet. Each file below is \[TO CREATE\].
 
 ## Layer 5: When and What If
 
-Bizdecode v1.0 targets a public launch on 2 March 2027 \[ASSUMPTION\], after a 3-week closed beta with 50 users, with 12 decisions still open.
+Bizdecode v1.0 targets a public launch on 2 March 2027 \[ASSUMPTION\], after a 3-week closed beta with 50 users, with 14 decisions still open.
 
 ### 5.1 Timeline \[ASSUMPTION\]
 
@@ -529,6 +529,8 @@ Owner decision, 4 December 2026: there is no separate engineering lead. The owne
 | 14 | What is the Pro refund policy: (a) no refunds, (b) pro-rated refunds, or (c) report credit only for failed reports? | The Terms and Paystack disputes need a written rule before payments launch | Godwin Okechukwu | 1 Jun 2027 |
 | 15 | Should monthly running costs and break-even be added after v1.0? | Funders ask about monthly costs first; the owner kept them out of v1.0 to protect MVP focus | Godwin Okechukwu | 1 Jun 2027 |
 | 17 | When does early access end, and how much notice do users get before Pro features need payment? | Users must not lose features without warning | Godwin Okechukwu | 1 Jun 2027 |
+| 18 | Idea entry switch details (IN-01): which option is selected when the screen opens; does text already typed stay when the user changes option; do the 3 example ideas change with the option; does a restored draft (IN-03) keep the chosen option? | The PRD clarification does not say, and the build needs 1 answer for each | Godwin Okechukwu | 18 Dec 2026 |
+| 19 | How does a "Describe a problem" entry fit the AI steps written for products? IN-02 and AI rule 2 ask follow-ups when the "offer" is missing, and IP-01 needs an "offer" line, but a problem description has no offer yet. Rule 14 also does not list the chosen option as an AI input. | Without an answer, every problem entry may trigger follow-ups, or the AI may not know which kind of description it got | Godwin Okechukwu | 18 Dec 2026 |
 
 Open question 2 was decided on 1 December 2026: Pro is ₦3,500 per month with 15 reports and 20 regenerations. On the same day the owner decided v1.0 has no payments: every user gets Pro features free during early access, each marked as Pro.
 
@@ -539,6 +541,18 @@ Decided on 4 December 2026:
 - Open question 16: total AI spend for all users is US$10 per month during early access; when it is reached, new reports stop for everyone until the 1st.
 
 ## Change history
+
+### v1.5 to v1.6
+
+Owner clarification on 5 December 2026: Idea entry (IN-01) offers a switch inside the text box to describe either a problem or a product. The 20 to 1,500 character range and the original IN-01 done when are kept.
+
+| Change | Section |
+| --- | --- |
+| IN-01 description and done when updated for the switch, guidance text, and visible character range | 3.2 IN-01 |
+| In-scope item 2 notes the problem or product choice | 3.1 |
+| S06 purpose and key flow 1 include the switch | 3.4 |
+| Journeys A and C show the switch at the idea step | 2.3 |
+| Open questions 18 and 19 added for undecided details and AI steps | 5.4 |
 
 ### v1.4 to v1.5
 
